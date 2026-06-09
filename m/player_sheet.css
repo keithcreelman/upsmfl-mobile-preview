@@ -1,0 +1,413 @@
+/* Mobile player sheet — bottom-sheet style, intentionally NOT the desktop modal. */
+
+.ups-m-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+.ups-m-sheet-overlay.open { display: flex; }
+
+.ups-m-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 32px);
+  background: var(--bg-elev);
+  color: var(--fg);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: ups-m-sheet-in 200ms ease-out;
+}
+@keyframes ups-m-sheet-in {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.ups-m-sheet-grip {
+  /* Bottom-sheet ornament — hidden on centered-modal layout. */
+  display: none;
+}
+.ups-m-sheet-head {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+.ups-m-sheet-head .name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 0;
+  padding-right: 36px;
+}
+.ups-m-sheet-head .sub {
+  font-size: 12px;
+  color: var(--fg-muted);
+  margin-top: 2px;
+}
+.ups-m-sheet-head-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ups-m-sheet-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.ups-m-sheet-photo,
+.ups-m-sheet-photo-placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  object-fit: cover;
+  object-position: center top;
+}
+.ups-m-sheet-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ups-m-sheet-photo-placeholder::before {
+  content: "?";
+  color: var(--fg-muted);
+  font-size: 22px;
+  font-weight: 600;
+}
+.ups-m-sheet-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  color: var(--fg-muted);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 2;
+}
+.ups-m-sheet-close:active { color: var(--fg); }
+
+/* Tab bar (Actions / Stats / Bio) — mirrors the desktop FO slide-over. */
+.ups-m-sheet-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+.ups-m-sheet-tab {
+  flex: 1;
+  padding: 11px 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--fg-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+}
+.ups-m-sheet-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.ups-m-sheet-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 4px 0 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ups-m-sheet-block {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.ups-m-sheet-block:last-child { border-bottom: 0; }
+.ups-m-sheet-block h4 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.ups-m-sheet-kv {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 6px 12px;
+  font-size: 13px;
+}
+.ups-m-sheet-kv .lbl { color: var(--fg-muted); font-size: 12px; }
+.ups-m-sheet-kv .val { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+.ups-m-stat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ups-m-stat-table th,
+.ups-m-stat-table td {
+  text-align: right;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.ups-m-stat-table th:first-child,
+.ups-m-stat-table td:first-child { text-align: left; color: var(--fg-muted); }
+.ups-m-stat-table thead th {
+  color: var(--fg-muted);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ups-m-stat-table .career-row {
+  font-weight: 700;
+  background: var(--bg-elev2);
+}
+
+.ups-m-sheet-foot {
+  flex: 0 0 auto;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-elev);
+}
+.ups-m-sheet-foot .btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--bg-elev2);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 48px;
+}
+.ups-m-sheet-foot .btn:active { background: var(--line); }
+
+.ups-m-sheet-loading,
+.ups-m-sheet-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--fg-muted);
+  font-size: 13px;
+}
+
+/* ----- Action buttons (Drop / OTB / Extend / Tag) ----- */
+.ups-m-sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.btn-act {
+  padding: 12px 10px;
+  background: var(--bg-elev2);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 48px;
+  text-align: center;
+  line-height: 1.2;
+}
+.btn-act:active { background: var(--line); }
+.btn-act.busy { opacity: 0.6; cursor: wait; }
+.btn-act.disabled,
+.btn-act[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--fg-muted);
+}
+.btn-act.otb { border-color: rgba(45, 212, 191, 0.45); color: var(--teal); }
+.btn-act.otb.on {
+  background: rgba(45, 212, 191, 0.15);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.btn-act.drop { border-color: rgba(255, 107, 107, 0.45); color: var(--danger); }
+.btn-act.ext { border-color: rgba(91, 141, 255, 0.45); color: var(--accent); }
+.btn-act.ropt { border-color: rgba(255, 184, 107, 0.45); color: var(--warn); }
+.btn-act.rstr { border-color: rgba(139, 229, 139, 0.45); color: var(--ok); }
+.btn-act.tag { border-color: rgba(206, 147, 216, 0.45); color: #ce93d8; }
+/* MYAC (§C2) — gold accent; the headline contract action for fresh auction
+   defaults (shown instead of Extend pre-deadline). */
+.btn-act.myac { border-color: rgba(255, 209, 102, 0.5); color: #ffd166; }
+.btn-act.mym { border-color: rgba(38, 198, 218, 0.5); color: #26c6da; }
+
+/* ----- MYAC (§C2) header note above the multi-year buttons ----- */
+.ups-m-myac-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd166;
+  letter-spacing: 0.03em;
+  margin: 8px 2px 6px;
+}
+.ups-m-myac-head .ups-m-myac-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--fg-muted);
+  letter-spacing: 0;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+
+/* ----- Restructure editor sheet (loaded MYAC reuses these) ----- */
+.ups-m-rstr-summary {
+  background: var(--bg-elev2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.ups-m-rstr-summary .row,
+.ups-m-rstr-derived .row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.ups-m-rstr-summary .lbl,
+.ups-m-rstr-derived .lbl { color: var(--fg-muted); }
+.ups-m-rstr-summary .val,
+.ups-m-rstr-derived .val { color: var(--fg); font-variant-numeric: tabular-nums; font-weight: 600; }
+.ups-m-rstr-field { margin-bottom: 12px; }
+.ups-m-rstr-field label {
+  display: block;
+  font-size: 11px;
+  color: var(--fg-muted);
+  margin-bottom: 4px;
+  letter-spacing: 0.04em;
+}
+.ups-m-rstr-field input {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  -webkit-appearance: none;
+}
+.ups-m-rstr-field input:focus { outline: none; border-color: var(--accent); }
+.ups-m-rstr-derived {
+  background: rgba(91,141,255,0.06);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 8px 12px;
+  margin: 12px 0 8px;
+}
+.ups-m-rstr-ok {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: rgba(139,229,139,0.1);
+  color: var(--ok);
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: center;
+}
+.ups-m-rstr-err {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: rgba(255,107,107,0.1);
+  color: var(--danger);
+  border-radius: 6px;
+  font-size: 12px;
+}
+.btn-act .pn {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  margin-top: 2px;
+  letter-spacing: 0;
+}
+.btn-act .pn.ok { color: var(--ok); }
+
+/* ----- Inline OTB note editor (replaces grid when adding/editing) ----- */
+.ups-m-otb-edit {
+  margin-bottom: 10px;
+  padding: 10px;
+  background: rgba(45, 212, 191, 0.05);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  border-radius: 8px;
+}
+.ups-m-otb-edit-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin: 0 0 8px;
+}
+.ups-m-otb-note {
+  width: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 56px;
+  box-sizing: border-box;
+}
+.ups-m-otb-note:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+.ups-m-otb-edit-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ups-m-otb-edit-actions .btn-act {
+  flex: 1;
+  min-height: 42px;
+  padding: 10px 8px;
+  font-size: 12px;
+}
+
+/* "Note: ..." line shown when the player is already on the block (read-only) */
+.ups-m-otb-note-display {
+  margin: -2px 0 10px;
+  padding: 8px 10px;
+  background: rgba(45, 212, 191, 0.08);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 6px 6px 0;
+  font-size: 12px;
+  color: var(--fg);
+}
+.ups-m-otb-note-display .lbl {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-right: 6px;
+}
